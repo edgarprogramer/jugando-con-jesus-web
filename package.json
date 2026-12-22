@@ -1,1 +1,1 @@
-{ "name": "jugando-con-jesus-web", "private": true, "type": "module", "devDependencies": { "meshoptimizer": "*" } }
+{"name":"jugando-con-jesus-web","private":true,"type":"module","devDependencies":{"esbuild":"^0.28.2","meshoptimizer":"*"}}
