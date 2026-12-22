@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0}</style><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script><script type="module">
+import * as T from 'three';import {carga} from '../js/figuras.js';
+const R=new T.WebGLRenderer({antialias:true});R.setSize(1500,900);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;document.body.append(R.domElement);const E=new T.Scene();E.background=new T.Color('#b89a7a');
+E.add(new T.HemisphereLight('#ffe9cf','#6b4a3a',1.4));const s=new T.DirectionalLight('#ffd9a0',4);s.position.set(5,8,7);s.castShadow=true;s.shadow.mapSize.set(2048,2048);Object.assign(s.shadow.camera,{left:-9,right:9,top:8,bottom:-8});s.shadow.normalBias=.02;E.add(s);
+const p=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshStandardMaterial({color:'#c8a883'}));p.rotation.x=-Math.PI/2;p.receiveShadow=true;E.add(p);
+const F=[['noe','moises','rut','david','ester','daniel','maria','pedro'],['oveja','leon','jirafa','elefante','camello','burro','paloma','angel','gigante','ballena']];
+for(const [j,f] of F.entries())for(const [i,n] of f.entries()){const m=await carga(n);m.position.set((i-(f.length-1)/2)*1.55,0,j?-3.2:.8);if(j)m.rotation.y=.7;if(n=='gigante')m.scale.setScalar(1.6);if(n=='ballena'){m.scale.setScalar(.6)}E.add(m)}
+const c=new T.PerspectiveCamera(28,1500/900,.1,100);c.position.set(0,5.5,14);c.lookAt(0,1,-1);R.render(E,c);document.title='listo';
+</script>

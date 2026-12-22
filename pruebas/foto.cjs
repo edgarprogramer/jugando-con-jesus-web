@@ -1,0 +1,3 @@
+// node pruebas/foto.cjs pagina.html salida.png [ancho alto espera]
+const {chromium}=require('playwright');(async()=>{const [,,u,o,w=1500,h=900,t=60000]=process.argv;const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:+w,height:+h}});p.on('console',m=>{if(!/GPU stall|Driver/.test(m.text()))console.log(m.text())});p.on('pageerror',e=>{console.log('ERR',e.message,(e.stack||'').split('\n')[1]);setTimeout(()=>process.exit(1),300)});
+await p.goto('http://localhost:8124/'+u);await p.waitForFunction(()=>document.title=='listo',{timeout:+t}).catch(()=>console.log('no terminó'));await p.screenshot({path:o});await b.close()})()

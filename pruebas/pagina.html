@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;overflow:hidden}#c{width:100vw;height:100vh}canvas{display:block}</style><div id=c></div><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script><script type="module">
+const q=new URLSearchParams(location.search),W=await import('../js/mundo.js');const t0=performance.now();
+await W.inicia(document.getElementById('c'),+(q.get('q')??2));const ti=['inicio','libro','ley','libro','caminos','verdad','sorpresa','libro','dinamica','biblia','especial','libro','tienda','libro','ley','libro'];
+const n=+(q.get('n')||10),p=await W.construye(q.get('e')||'creacion',n,+(q.get('s')||3));await W.ponFichas([{comp:'moises',color:'#b81f26'},{comp:'noe',color:'#1d5fb8'},{comp:'david',color:'#1f8a3f'},{comp:'ester',color:'#7030a8'}]);
+W.estado([2,4,5,7],0);W.pinta(p,ti,p.ep.n[0]);W.verDado(true);W.prende(9);if(q.get('v')=='sigue')W.camara.sigue(+(q.get('i')||0));W.camara.salta();
+console.log('construir ms',Math.round(performance.now()-t0));let k=0;(function f(){W.camara.salta();if(++k>3){console.log(JSON.stringify(W.info()));W.M.para=1;document.title='listo'}else requestAnimationFrame(f)})();
+</script>
