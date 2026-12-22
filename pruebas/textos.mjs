@@ -1,0 +1,3 @@
+import { LIBROS } from '../js/libros.js'; import { BOOKS } from '../js/books.js'; let n = 0, mal = 0;
+for (const k in LIBROS) { if (LIBROS[k].length !== BOOKS[k]?.length) { console.log('DISTINTO', k, LIBROS[k].length, BOOKS[k]?.length); mal++; } LIBROS[k].forEach((l, i) => { const b = BOOKS[k][i]; n++; if (!b || b[2].length !== 5 || b[3].length !== 5 || new Set(b[2]).size < 5 || new Set(b[3]).size < 5 || b.flat().some(x => !x)) { console.log('MAL', k, i, b); mal++; } if (process.argv[2]) console.log(l[0], '=', b[0], '|', l[3][1], '=', b[2][1], '|', l[4][1], '=', b[3][1]); }); }
+console.log(n, 'entradas', mal, 'errores');

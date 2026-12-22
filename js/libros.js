@@ -1,6 +1,6 @@
 /* Los 66 libros. [nombre, dibujo, enseñanza, pregunta de niños, pregunta de adultos]
    En las preguntas la PRIMERA respuesta es la correcta (el juego las revuelve). */
-const LIBROS = {
+export const LIBROS = {
 creacion: [
  ['Génesis', 'arbol', 'Dios hizo todo con su palabra, y todo lo hizo bueno. También nos hizo a nosotros, a su imagen.',
   ['¿Qué puso Dios en el cielo como señal para Noé?', 'Un arcoíris', 'Una escalera', 'Una bandera', 'Un globo'], ['¿Cuántos hijos tuvo Jacob?', 'Doce', 'Siete', 'Diez', 'Tres']],
